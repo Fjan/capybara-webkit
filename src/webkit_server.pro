@@ -4,6 +4,15 @@ DESTDIR = .
 QMAKE_CXXFLAGS += $$(CXXFLAGS)
 QMAKE_CFLAGS += $$(CFLAGS)
 QMAKE_LFLAGS += $$(LDFLAGS)
+message(">>> JM edits <<<")
+QMAKE_CFLAGS += -Wno-enum-constexpr-conversion
+QMAKE_CXXFLAGS += -Wno-enum-constexpr-conversion
+QMAKE_APPLE_DEVICE_ARCHS = x86_64
+QMAKE_CFLAGS   += -arch x86_64
+QMAKE_CXXFLAGS += -arch x86_64
+QMAKE_LFLAGS   += -arch x86_64
+QMAKE_LIBS_OPENGL =
+
 PROJECT_DIR = $$_PRO_FILE_PWD_
 BUILD_DIR = $${PROJECT_DIR}/build
 PRECOMPILED_DIR = $${BUILD_DIR}
